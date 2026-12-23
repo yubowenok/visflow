@@ -5,7 +5,9 @@
 #   docker compose down                              # stop; data stays in the named volumes
 services:
   mongo:
-    image: mongo:8.0
+    # Pinned to the patch: a bare mongo:8.0 keeps whatever was last pulled, and 8.0 patches before
+    # this one have known CVEs. Keep in step with .github/workflows/server.yml.
+    image: mongo:8.0.40
     container_name: visflow-mongo
     ports:
       - "127.0.0.1:27017:27017"
