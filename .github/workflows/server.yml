@@ -10,7 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     services:
       mongo:
-        image: mongo:8.0
+        # Keep in step with docker-compose.yml.
+        image: mongo:8.0.40
         ports:
           - 27017:27017
         # MongoDB refuses to start on kernels 6.19 - 7.0.13, which the runners now use, because
